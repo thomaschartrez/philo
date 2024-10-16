@@ -6,7 +6,7 @@
 /*   By: tchartre <tchartre@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/24 06:44:30 by tchartre          #+#    #+#             */
-/*   Updated: 2024/10/16 01:56:42 by tchartre         ###   ########.fr       */
+/*   Updated: 2024/10/16 05:47:09 by tchartre         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,19 +18,19 @@ void	*routine(void *arg)
 
 	philo = (t_philos *)arg;
 	if (philo->id % 2 == 0)
-		ft_usleep(1);
+		action_sleeping(1);
 	if (ft_one_philo(philo))
 		return (arg);
 	while (!philosophers_state(philo))
 	{
-		gluttony(philo);
-		rivotril(philo);
+		eating(philo);
+		philo_sleep(philo);
 		sophos(philo);
 	}
 	return (arg);
 }
 
-void	gluttony(t_philos *philo)
+void	eating(t_philos *philo)
 {
 	pthread_mutex_t	*next_fork;
 	pthread_mutex_t	*own_fork;
@@ -53,15 +53,15 @@ void	gluttony(t_philos *philo)
 	philo->eaten++;
 	pthread_mutex_unlock(philo->table->eatentex);
 	pthread_mutex_unlock(philo->mealtex);
-	ft_usleep(philo->time_eat);
+	action_sleeping(philo->time_eat);
 	pthread_mutex_unlock(own_fork);
 	pthread_mutex_unlock(next_fork);
 }
 
-void	rivotril(t_philos *philo)
+void	philo_sleep(t_philos *philo)
 {
 	thread_printf(philo, "is sleeping");
-	ft_usleep(philo->time_sleep);
+	action_sleeping(philo->time_sleep);
 }
 
 void	sophos(t_philos *philo)

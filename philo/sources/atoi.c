@@ -6,7 +6,7 @@
 /*   By: tchartre <tchartre@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/12 09:02:00 by tchartre          #+#    #+#             */
-/*   Updated: 2024/10/16 04:53:38 by tchartre         ###   ########.fr       */
+/*   Updated: 2024/10/16 05:42:11 by tchartre         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,11 +55,11 @@ int	ft_atoi(char *nptr)
 
 int	ft_one_philo(t_philos *philo)
 {
-	ft_usleep(1);
+	action_sleeping(1);
 	if (philo->num_philos == 1)
 	{
 		thread_printf(philo, "has taken a fork");
-		ft_usleep(philo->time_die);
+		action_sleeping(philo->time_die);
 		thread_printf(philo, "died");
 		pthread_mutex_lock(philo->table->deadtex);
 		*philo->dead = 1;

@@ -6,7 +6,7 @@
 /*   By: tchartre <tchartre@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/12 14:15:03 by tchartre          #+#    #+#             */
-/*   Updated: 2024/10/16 04:54:05 by tchartre         ###   ########.fr       */
+/*   Updated: 2024/10/16 05:42:11 by tchartre         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -159,7 +159,7 @@ int	ft_isnum(char *str)
 	return (0);
 }
 
-int	ft_usleep(size_t milliseconds)
+int	action_sleeping(size_t milliseconds)
 {
 	size_t	start;
 
