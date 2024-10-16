@@ -1,0 +1,31 @@
+AR = ar -rcs
+
+CC = cc
+
+CFLAGS = -Wall -Wextra -Werror -I includes -pthread
+
+NAME = philo
+
+SRC =  sources/main.c\
+		sources/atoi.c\
+		sources/init.c\
+		sources/method.c\
+		sources/philo_routine.c\
+
+OBJS = $(SRC:.c=.o)
+
+all : $(NAME)
+
+$(NAME) : $(OBJS)
+	$(CC) $(CFLAGS) -o $(NAME) $(OBJS)
+ 
+clean:
+	rm -rf $(OBJS)
+
+fclean : clean 
+	rm -rf $(NAME)
+
+re : fclean
+	make all
+
+.PHONY: all clean fclean re
