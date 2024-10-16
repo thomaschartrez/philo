@@ -6,7 +6,7 @@
 /*   By: tchartre <tchartre@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/12 09:28:03 by tchartre          #+#    #+#             */
-/*   Updated: 2024/10/16 02:47:57 by tchartre         ###   ########.fr       */
+/*   Updated: 2024/10/16 04:51:58 by tchartre         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 void	start_meal(t_table *table, t_philos *philos, char **av)
 {
-	size_t	i;
+	int	i;
 
 	(void) av;
 	(void) philos;
@@ -43,7 +43,7 @@ void	start_meal(t_table *table, t_philos *philos, char **av)
 
 void	end_meal(t_table *table, t_philos *philos, char **av)
 {
-	size_t	i;
+	int	i;
 
 	i = 0;
 	(void) av;
@@ -67,7 +67,7 @@ void	end_meal(t_table *table, t_philos *philos, char **av)
 int	main(int ac, char **av)
 {
 	t_table		table;
-	t_philos	philos[MAX_PHILOS];
+	t_philos	philos[200];
 
 	if (check_args(ac, av))
 		return (1);

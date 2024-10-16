@@ -6,7 +6,7 @@
 /*   By: tchartre <tchartre@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/12 14:10:54 by tchartre          #+#    #+#             */
-/*   Updated: 2024/10/16 02:22:17 by tchartre         ###   ########.fr       */
+/*   Updated: 2024/10/16 04:54:15 by tchartre         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,19 +19,17 @@
 # include <sys/time.h>
 # include <stdlib.h>
 
-# define MAX_PHILOS 200
-
 typedef struct s_philos
 {
 	int				id;
 	pthread_t		thread;
-	size_t			num_philos;
+	int			num_philos;
 	pthread_mutex_t	*mealtex;
 	pthread_mutex_t	*eatentex;
-	size_t			time_die;
-	size_t			time_eat;
-	size_t			time_sleep;
-	size_t			last_meal;
+	int			time_die;
+	int			time_eat;
+	int			time_sleep;
+	int			last_meal;
 	int				sleep;
 	int				eaten;
 	int				*dead;
@@ -58,7 +56,7 @@ int		ft_atoi(char *nptr);
 int		ft_isnum(char *str);
 
 int		ft_usleep(size_t milliseconds);
-size_t	get_current_time(void);
+int	get_current_time(void);
 
 void	start_meal(t_table *table, t_philos *philos, char **av);
 void	end_meal(t_table *table, t_philos *philos, char **av);

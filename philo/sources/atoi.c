@@ -6,7 +6,7 @@
 /*   By: tchartre <tchartre@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/12 09:02:00 by tchartre          #+#    #+#             */
-/*   Updated: 2024/10/16 01:57:59 by tchartre         ###   ########.fr       */
+/*   Updated: 2024/10/16 04:53:38 by tchartre         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,19 +83,19 @@ int	ft_strcmp(char *s1, char *s2)
 
 void	print_philos(t_philos *philo)
 {
-	size_t	i;
+	int	i;
 
 	i = 0;
 	while (i < philo[0].num_philos)
 	{
-		printf("philo: %zi\n", i + 1);
-		printf("philo->num_philos:""[% 8zi]\n", philo[i].num_philos);
-		printf("philo->time-die:""  [% 8zi]\n", philo[i].time_die);
-		printf("philo->time-eat:""  [% 8zi]\n", philo[i].time_eat);
-		printf("philo->time-sleep:""[% 8zi]\n", philo[i].time_sleep);
-		printf("philo->sleep:""[% 8i]\n", philo[i].sleep);
-		printf("philo->eat:""[% 8i]\n", philo[i].eaten);
-		printf("philo->dead:""[% 8i]\n", *philo[i].dead);
+		printf("philo: %i\n", i + 1);
+		printf("philo->num_philos:""[%i]\n", philo[i].num_philos);
+		printf("philo->time-die:""  [%i]\n", philo[i].time_die);
+		printf("philo->time-eat:""  [%i]\n", philo[i].time_eat);
+		printf("philo->time-sleep:""[%i]\n", philo[i].time_sleep);
+		printf("philo->sleep:""[%i]\n", philo[i].sleep);
+		printf("philo->eat:""[%i]\n", philo[i].eaten);
+		printf("philo->dead:""[%i]\n", *philo[i].dead);
 		printf("\n");
 		i++;
 	}

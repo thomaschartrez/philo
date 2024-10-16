@@ -6,7 +6,7 @@
 /*   By: tchartre <tchartre@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/12 14:15:03 by tchartre          #+#    #+#             */
-/*   Updated: 2024/10/16 02:57:17 by tchartre         ###   ########.fr       */
+/*   Updated: 2024/10/16 04:54:05 by tchartre         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,6 +45,11 @@ void	free_philo_init(int i, t_philos *philos, int size, t_table *table)
 		free(philos->mealtex);
 		i--;
 	}
+	pthread_mutex_destroy(&table->mutex);
+	pthread_mutex_destroy(table->deadtex);
+	pthread_mutex_destroy(table->eatentex);
+	free(table->deadtex);
+	free(table->eatentex);
 	while (size >= 0)
 	{
 		size--;
@@ -77,23 +82,27 @@ int	prepare_table(t_philos *philos, t_table *table, char **arg)
 		return (-1);
 	table->deadtex = (pthread_mutex_t *) malloc(sizeof(pthread_mutex_t));
 	if (table->deadtex == NULL)
-		return (-1);
+		return (pthread_mutex_destroy(&table->mutex), -1);
 	if (pthread_mutex_init(table->deadtex, NULL))
-		return (free(table->deadtex), -1);
+		return (pthread_mutex_destroy(&table->mutex), free(table->deadtex), -1);
 	table->eatentex = (pthread_mutex_t *) malloc(sizeof(pthread_mutex_t));
 	if (table->deadtex == NULL)
-		return (free(table->deadtex), -1);
+		return (pthread_mutex_destroy(table->deadtex)
+			, pthread_mutex_destroy(&table->mutex), free(table->deadtex), -1);
 	if (pthread_mutex_init(table->eatentex, NULL))
-		return (free(table->deadtex), free(table->eatentex), -1);
+		return (pthread_mutex_destroy(table->deadtex), pthread_mutex_destroy(&table->mutex)
+			, free(table->deadtex), free(table->eatentex), -1);
 	i = 0;
 	table->forks = (pthread_mutex_t *)
 		malloc(sizeof(pthread_mutex_t) * ft_atoi(arg[1]));
 	if (table->forks == NULL)
-		return (free(table->deadtex), free(table->eatentex), -1);
+		return (pthread_mutex_destroy(table->eatentex) ,pthread_mutex_destroy(table->deadtex)
+			, pthread_mutex_destroy(&table->mutex), free(table->deadtex), free(table->eatentex), -1);
 	while (i < (size_t)ft_atoi(arg[1]))
 	{
 		if (pthread_mutex_init(&table->forks[i], NULL))
-			return (free(table->deadtex), free(table->eatentex)
+			return (pthread_mutex_destroy(table->eatentex) ,pthread_mutex_destroy(table->deadtex)
+				, pthread_mutex_destroy(&table->mutex), free(table->deadtex), free(table->eatentex)
 				, free(table->forks), -1);
 		i++;
 	}
@@ -109,7 +118,7 @@ int	check_args(int argc, char **arg)
 {
 	if (argc < 5 || argc > 6)
 		return (printf("Usage:\n./philo"" 5 500 600 800\n"));
-	if (ft_atoi(arg[1]) <= 0 || ft_atoi(arg[1]) > MAX_PHILOS
+	if (ft_atoi(arg[1]) <= 0 || ft_atoi(arg[1]) > 200
 		|| ft_isnum(arg[2]))
 		return (printf("Invalid number of philosophers\n"));
 	if (ft_atoi(arg[2]) < 60 || ft_isnum(arg[2]))
@@ -160,7 +169,7 @@ int	ft_usleep(size_t milliseconds)
 	return (0);
 }
 
-size_t	get_current_time(void)
+int	get_current_time(void)
 {
 	struct timeval	time;
 

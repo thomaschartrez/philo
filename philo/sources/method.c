@@ -6,7 +6,7 @@
 /*   By: tchartre <tchartre@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/24 07:04:52 by tchartre          #+#    #+#             */
-/*   Updated: 2024/10/16 01:57:40 by tchartre         ###   ########.fr       */
+/*   Updated: 2024/10/16 04:54:34 by tchartre         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ int	philosopher_dead(t_philos *philo)
 
 int	philo_dead(t_philos *philo)
 {
-	size_t	i;
+	int	i;
 
 	i = 0;
 	while (i < philo[0].num_philos)
@@ -57,7 +57,7 @@ int	philo_dead(t_philos *philo)
 
 int	check_eaten(t_philos *philo)
 {
-	size_t	i;
+	int	i;
 	int		total;
 
 	i = 0;
