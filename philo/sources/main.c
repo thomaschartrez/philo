@@ -6,7 +6,7 @@
 /*   By: tchartre <tchartre@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/12 09:28:03 by tchartre          #+#    #+#             */
-/*   Updated: 2024/10/17 12:17:52 by tchartre         ###   ########.fr       */
+/*   Updated: 2024/10/17 12:34:45 by tchartre         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,6 +62,24 @@ void	end_meal(t_table *table, t_philos *philos, char **av)
 		i++;
 	}
 	free(table->forks);
+}
+
+int	check_args(int argc, char **arg)
+{
+	if (argc < 5 || argc > 6)
+		return (printf("invalid arg number: ./philo 5 500 600 800\n"));
+	if (ft_atoi(arg[1]) <= 0 || ft_atoi(arg[1]) > 200
+		|| ft_isnum(arg[2]))
+		return (printf("Invalid number of philosophers\n"));
+	if (ft_atoi(arg[2]) < 60 || ft_isnum(arg[2]))
+		return (printf("Invalid time to die\n"));
+	if (ft_atoi(arg[3]) < 60 || ft_isnum(arg[3]))
+		return (printf("Invalid time to eat\n"));
+	if (ft_atoi(arg[4]) < 60 || ft_isnum(arg[4]))
+		return (printf("Invalid time to sleep\n"));
+	if (argc == 6 && (ft_atoi(arg[5]) <= 0 || ft_isnum(arg[5])))
+		return (printf("Invalid eat times\n"));
+	return (0);
 }
 
 int	main(int ac, char **av)

@@ -6,7 +6,7 @@
 /*   By: tchartre <tchartre@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/12 14:10:54 by tchartre          #+#    #+#             */
-/*   Updated: 2024/10/17 12:17:52 by tchartre         ###   ########.fr       */
+/*   Updated: 2024/10/17 12:27:21 by tchartre         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,6 @@ typedef struct s_table
 	unsigned long	time;
 	int				dead_flag;
 }				t_table;
-
 
 int		check_args(int ac, char **arg);
 size_t	ft_strlen(char *str);
