@@ -6,7 +6,7 @@
 /*   By: tchartre <tchartre@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/24 07:04:52 by tchartre          #+#    #+#             */
-/*   Updated: 2024/10/17 02:11:26 by tchartre         ###   ########.fr       */
+/*   Updated: 2024/10/17 12:17:52 by tchartre         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,19 +14,25 @@
 
 int	check_philo_dead(t_philos *philo)
 {
-	pthread_mutex_lock(philo->table->deadtex);
+	pthread_mutex_lock(philo->table->dead_status);
 	if (*philo->dead)
-		return (pthread_mutex_unlock(philo->table->deadtex), 1);
-	pthread_mutex_unlock(philo->table->deadtex);
+	{
+		pthread_mutex_unlock(philo->table->dead_status);
+		return (1);
+	}
+	pthread_mutex_unlock(philo->table->dead_status);
 	return (0);
 }
 
-int	philosopher_dead(t_philos *philo)
+int	is_philo_die(t_philos *philo)
 {
-	pthread_mutex_lock(philo->mealtex);
+	pthread_mutex_lock(philo->hunger);
 	if (get_current_time() - philo->last_meal > philo->time_die)
-		return (pthread_mutex_unlock(philo->mealtex), 1);
-	pthread_mutex_unlock(philo->mealtex);
+	{
+		pthread_mutex_unlock(philo->hunger);
+		return (1);
+	}
+	pthread_mutex_unlock(philo->hunger);
 	return (0);
 }
 
@@ -37,16 +43,16 @@ int	philo_dead(t_philos *philo)
 	i = 0;
 	while (i < philo[0].num_philos)
 	{
-		if (philosopher_dead(&philo[i]))
+		if (is_philo_die(&philo[i]))
 		{
-			pthread_mutex_lock(philo->table->deadtex);
+			pthread_mutex_lock(philo->table->dead_status);
 			if (!*philo->dead)
 			{
-				pthread_mutex_unlock(philo->table->deadtex);
+				pthread_mutex_unlock(philo->table->dead_status);
 				thread_printf(philo, "died");
-				pthread_mutex_lock(philo->table->deadtex);
+				pthread_mutex_lock(philo->table->dead_status);
 				*philo->dead = 1;
-				pthread_mutex_unlock(philo->table->deadtex);
+				pthread_mutex_unlock(philo->table->dead_status);
 			}
 			return (1);
 		}
@@ -58,7 +64,7 @@ int	philo_dead(t_philos *philo)
 int	check_eaten(t_philos *philo)
 {
 	int	i;
-	int		total;
+	int	total;
 
 	i = 0;
 	total = 0;
@@ -73,9 +79,9 @@ int	check_eaten(t_philos *philo)
 	}
 	if (total == (int)philo[0].num_philos)
 	{
-		pthread_mutex_lock(philo->table->deadtex);
+		pthread_mutex_lock(philo->table->dead_status);
 		*philo->dead = 1;
-		pthread_mutex_unlock(philo->table->deadtex);
+		pthread_mutex_unlock(philo->table->dead_status);
 		return (1);
 	}
 	return (0);

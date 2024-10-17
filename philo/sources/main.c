@@ -6,7 +6,7 @@
 /*   By: tchartre <tchartre@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/12 09:28:03 by tchartre          #+#    #+#             */
-/*   Updated: 2024/10/16 04:51:58 by tchartre         ###   ########.fr       */
+/*   Updated: 2024/10/17 12:17:52 by tchartre         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,14 +20,14 @@ void	start_meal(t_table *table, t_philos *philos, char **av)
 	(void) philos;
 	i = 0;
 	if (pthread_create(&table->table, NULL, waiter, table->philos) != 0)
-		write(2, "Error\n", 2);
+		write(2, "Error\n", 7);
 	table->time = get_current_time();
 	while (i < table->philos->num_philos)
 	{
 		if (pthread_create(&table->philos[i].thread, NULL,
 				routine, &table->philos[i]) != 0)
 		{
-			write(2, "Error\n", 2);
+			write(2, "Error\n", 7);
 			break ;
 		}
 		i++;
@@ -48,14 +48,14 @@ void	end_meal(t_table *table, t_philos *philos, char **av)
 	i = 0;
 	(void) av;
 	pthread_mutex_destroy(&table->mutex);
-	pthread_mutex_destroy(table->deadtex);
-	free(table->deadtex);
+	pthread_mutex_destroy(table->dead_status);
+	free(table->dead_status);
 	pthread_mutex_destroy(table->eatentex);
 	free(table->eatentex);
 	while (i < table->philos->num_philos)
 	{
-		pthread_mutex_destroy(philos[i].mealtex);
-		free(philos[i].mealtex);
+		pthread_mutex_destroy(philos[i].hunger);
+		free(philos[i].hunger);
 		pthread_mutex_destroy(philos[i].eatentex);
 		free(philos[i].eatentex);
 		pthread_mutex_destroy(&table->forks[i]);
@@ -74,7 +74,7 @@ int	main(int ac, char **av)
 	if (prepare_table(philos, &table, av) == -1)
 		return (1);
 	if (init_philos(&table, philos, av) == -1)
-		return (free(table.deadtex), free(table.eatentex)
+		return (free(table.dead_status), free(table.eatentex)
 			, free(table.forks), 1);
 	start_meal(&table, philos, av);
 	end_meal(&table, philos, av);

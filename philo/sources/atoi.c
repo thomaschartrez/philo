@@ -6,7 +6,7 @@
 /*   By: tchartre <tchartre@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/12 09:02:00 by tchartre          #+#    #+#             */
-/*   Updated: 2024/10/16 05:42:11 by tchartre         ###   ########.fr       */
+/*   Updated: 2024/10/17 12:04:02 by tchartre         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,9 +61,9 @@ int	ft_one_philo(t_philos *philo)
 		thread_printf(philo, "has taken a fork");
 		action_sleeping(philo->time_die);
 		thread_printf(philo, "died");
-		pthread_mutex_lock(philo->table->deadtex);
+		pthread_mutex_lock(philo->table->dead_status);
 		*philo->dead = 1;
-		pthread_mutex_unlock(philo->table->deadtex);
+		pthread_mutex_unlock(philo->table->dead_status);
 		return (0);
 	}
 	return (0);
@@ -105,7 +105,7 @@ void	print_philos(t_philos *philo)
 void	thread_printf(t_philos *philo, char	*msg)
 {
 	pthread_mutex_lock(&philo->table->mutex);
-	pthread_mutex_lock(philo->table->deadtex);
+	pthread_mutex_lock(philo->table->dead_status);
 	if (!*philo->dead)
 	{
 		printf("%4zi ", get_current_time() - philo->table->time);
@@ -120,6 +120,6 @@ void	thread_printf(t_philos *philo, char	*msg)
 		else if (ft_strcmp(msg, "died") == 0)
 			printf("%i %s\n", philo->id, msg);
 	}
-	pthread_mutex_unlock(philo->table->deadtex);
+	pthread_mutex_unlock(philo->table->dead_status);
 	pthread_mutex_unlock(&philo->table->mutex);
 }
