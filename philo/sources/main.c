@@ -6,7 +6,7 @@
 /*   By: tchartre <tchartre@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/12 09:28:03 by tchartre          #+#    #+#             */
-/*   Updated: 2024/10/17 12:34:45 by tchartre         ###   ########.fr       */
+/*   Updated: 2024/10/17 12:46:55 by tchartre         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,12 +41,11 @@ void	start_meal(t_table *table, t_philos *philos, char **av)
 	pthread_join(table->table, NULL);
 }
 
-void	end_meal(t_table *table, t_philos *philos, char **av)
+void	end_meal(t_table *table, t_philos *philos)
 {
 	int	i;
 
 	i = 0;
-	(void) av;
 	pthread_mutex_destroy(&table->mutex);
 	pthread_mutex_destroy(table->dead_status);
 	free(table->dead_status);
@@ -95,6 +94,6 @@ int	main(int ac, char **av)
 		return (free(table.dead_status), free(table.eatentex)
 			, free(table.forks), 1);
 	start_meal(&table, philos, av);
-	end_meal(&table, philos, av);
+	end_meal(&table, philos);
 	return (0);
 }

@@ -6,7 +6,7 @@
 /*   By: tchartre <tchartre@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/12 14:15:03 by tchartre          #+#    #+#             */
-/*   Updated: 2024/10/17 12:34:38 by tchartre         ###   ########.fr       */
+/*   Updated: 2024/10/17 12:50:48 by tchartre         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,7 +73,7 @@ int	init_philos(t_table *table, t_philos *philos, char **arg)
 	return (0);
 }
 
-int	prepare_table2(t_philos *philos, t_table *table, char **arg)
+int	prepare_table2(t_table *table, char **arg)
 {
 	int	i;
 
@@ -118,8 +118,8 @@ int	prepare_table(t_philos *philos, t_table *table, char **arg)
 		return (pthread_mutex_destroy(table->dead_status)
 			, pthread_mutex_destroy(&table->mutex)
 			, free(table->dead_status), free(table->eatentex), -1);
-	if (prepare_table2(philos, table, arg) == -1)
-		return (NULL);
+	if (prepare_table2(table, arg) == -1)
+		return (-1);
 	if (arg[5])
 		table->num_of_meals = ft_atoi(arg[5]);
 	else

@@ -6,7 +6,7 @@
 /*   By: tchartre <tchartre@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/12 14:10:54 by tchartre          #+#    #+#             */
-/*   Updated: 2024/10/17 12:27:21 by tchartre         ###   ########.fr       */
+/*   Updated: 2024/10/17 12:47:08 by tchartre         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,7 @@ int		action_sleeping(size_t milliseconds);
 int		get_current_time(void);
 
 void	start_meal(t_table *table, t_philos *philos, char **av);
-void	end_meal(t_table *table, t_philos *philos, char **av);
+void	end_meal(t_table *table, t_philos *philos);
 
 int		philos_input_data(t_philos *philos, char **arg);
 int		init_philos(t_table *table, t_philos *philos, char **arg);
@@ -68,8 +68,6 @@ int		main(int ac, char **av);
 
 void	*routine(void *arg);
 void	eating(t_philos *philos);
-void	philo_sleep(t_philos *philo);
-void	sophos(t_philos *philo);
 
 int		ft_one_philo(t_philos *philo);
 int		ft_strcmp(char *s1, char *s2);
