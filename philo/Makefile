@@ -2,7 +2,7 @@ AR = ar -rcs
 
 CC = cc
 
-CFLAGS = -Wall -Wextra -Werror -I includes -pthread
+CFLAGS = -Wall -Wextra -Werror -I includes -pthread -fsanitize=thread
 
 NAME = philo
 

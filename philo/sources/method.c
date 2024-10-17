@@ -6,13 +6,13 @@
 /*   By: tchartre <tchartre@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/24 07:04:52 by tchartre          #+#    #+#             */
-/*   Updated: 2024/10/16 04:54:34 by tchartre         ###   ########.fr       */
+/*   Updated: 2024/10/17 02:11:26 by tchartre         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/philosophers.h"
 
-int	philosophers_state(t_philos *philo)
+int	check_philo_dead(t_philos *philo)
 {
 	pthread_mutex_lock(philo->table->deadtex);
 	if (*philo->dead)

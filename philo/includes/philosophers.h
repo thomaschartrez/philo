@@ -6,7 +6,7 @@
 /*   By: tchartre <tchartre@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/12 14:10:54 by tchartre          #+#    #+#             */
-/*   Updated: 2024/10/16 05:47:09 by tchartre         ###   ########.fr       */
+/*   Updated: 2024/10/17 02:11:26 by tchartre         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,7 +77,7 @@ int		ft_strcmp(char *s1, char *s2);
 void	print_philos(t_philos *philo);
 void	thread_printf(t_philos *philo, char	*msg);
 
-int		philosophers_state(t_philos *philo);
+int		check_philo_dead(t_philos *philo);
 int		philosopher_dead(t_philos *philo);
 int		philo_dead(t_philos *philo);
 void	*waiter(void *arg);

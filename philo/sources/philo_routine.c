@@ -6,7 +6,7 @@
 /*   By: tchartre <tchartre@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/24 06:44:30 by tchartre          #+#    #+#             */
-/*   Updated: 2024/10/16 05:47:09 by tchartre         ###   ########.fr       */
+/*   Updated: 2024/10/17 02:11:26 by tchartre         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,11 +21,12 @@ void	*routine(void *arg)
 		action_sleeping(1);
 	if (ft_one_philo(philo))
 		return (arg);
-	while (!philosophers_state(philo))
+	while (!check_philo_dead(philo))
 	{
 		eating(philo);
-		philo_sleep(philo);
-		sophos(philo);
+		thread_printf(philo, "is sleeping");
+		action_sleeping(philo->time_sleep);
+		thread_printf(philo, "is thinking");
 	}
 	return (arg);
 }
@@ -56,15 +57,4 @@ void	eating(t_philos *philo)
 	action_sleeping(philo->time_eat);
 	pthread_mutex_unlock(own_fork);
 	pthread_mutex_unlock(next_fork);
-}
-
-void	philo_sleep(t_philos *philo)
-{
-	thread_printf(philo, "is sleeping");
-	action_sleeping(philo->time_sleep);
-}
-
-void	sophos(t_philos *philo)
-{
-	thread_printf(philo, "is thinking");
 }
