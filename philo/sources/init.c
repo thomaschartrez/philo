@@ -6,25 +6,14 @@
 /*   By: tchartre <tchartre@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/12 14:15:03 by tchartre          #+#    #+#             */
-/*   Updated: 2024/10/17 12:50:48 by tchartre         ###   ########.fr       */
+/*   Updated: 2024/10/29 13:06:17 by tchartre         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/philosophers.h"
 
-int	philos_input_data(t_philos *philos, char **arg)
+int	philos_input_data_part2(t_philos *philos, char **arg)
 {
-	philos->num_philos = ft_atoi(arg[1]);
-	philos->hunger = (pthread_mutex_t *)malloc(sizeof(pthread_mutex_t));
-	if (philos->hunger == NULL)
-		return (-1);
-	philos->eatentex = (pthread_mutex_t *)malloc(sizeof(pthread_mutex_t));
-	if (philos->eatentex == NULL)
-		return (free(philos->hunger), -1);
-	if (pthread_mutex_init(philos->hunger, NULL))
-		return (free(philos->hunger), free(philos->eatentex), -1);
-	if (pthread_mutex_init(philos->eatentex, NULL))
-		return (free(philos->hunger), free(philos->eatentex), -1);
 	philos->time_die = ft_atoi(arg[2]);
 	philos->time_eat = ft_atoi(arg[3]);
 	philos->time_sleep = ft_atoi(arg[4]);
@@ -35,34 +24,58 @@ int	philos_input_data(t_philos *philos, char **arg)
 	return (0);
 }
 
+int	philos_input_data(t_philos *philos, char **arg)
+{
+	philos->num_philos = ft_atoi(arg[1]);
+	philos->hunger = (pthread_mutex_t *)malloc(sizeof(pthread_mutex_t));
+	if (philos->hunger == NULL)
+		return (-1);
+	philos->eatnb = (pthread_mutex_t *)malloc(sizeof(pthread_mutex_t));
+	if (philos->eatnb == NULL)
+		return (free(philos->hunger), -1);
+	if (pthread_mutex_init(philos->hunger, 0))
+		return (free(philos->hunger), free(philos->eatnb), -1);
+	if (pthread_mutex_init(philos->eatnb, 0))
+		return (free(philos->hunger), free(philos->eatnb)
+			, pthread_mutex_destroy(philos->hunger), -1);
+	philos->fork = (pthread_mutex_t *)malloc(sizeof(pthread_mutex_t));
+	if (philos->fork == NULL)
+		return (free(philos->hunger), free(philos->eatnb)
+			, pthread_mutex_destroy(philos->hunger)
+			, pthread_mutex_destroy(philos->eatnb), -1);
+	if (pthread_mutex_init(philos->fork, 0))
+		return (free(philos->hunger), free(philos->eatnb), free(philos->fork)
+			, pthread_mutex_destroy(philos->hunger)
+			, pthread_mutex_destroy(philos->eatnb), -1);
+	return (philos_input_data_part2(philos, arg));
+}
+
 void	free_philo_init(int i, t_philos *philos, int size, t_table *table)
 {
 	while (i >= 0)
 	{
 		pthread_mutex_destroy(philos[i].hunger);
-		pthread_mutex_destroy(philos[i].eatentex);
-		free(philos->eatentex);
-		free(philos->hunger);
+		pthread_mutex_destroy(philos[i].eatnb);
+		pthread_mutex_destroy(philos[i].fork);
+		free(philos[i].eatnb);
+		free(philos[i].fork);
+		free(philos[i].hunger);
 		i--;
 	}
 	pthread_mutex_destroy(&table->mutex);
 	pthread_mutex_destroy(table->dead_status);
-	pthread_mutex_destroy(table->eatentex);
+	pthread_mutex_destroy(table->eatnb);
 	free(table->dead_status);
-	free(table->eatentex);
-	while (size >= 0)
-	{
-		size--;
-		pthread_mutex_destroy(&table->forks[size]);
-	}
+	free(table->eatnb);
+	size++;
 }
 
 int	init_philos(t_table *table, t_philos *philos, char **arg)
 {
-	size_t	i;
+	int	i;
 
 	i = 0;
-	while (i < (size_t)ft_atoi(arg[1]))
+	while (i < ft_atoi(arg[1]))
 	{
 		philos[i].id = i + 1;
 		philos[i].table = table;
@@ -70,56 +83,36 @@ int	init_philos(t_table *table, t_philos *philos, char **arg)
 			return (free_philo_init(i - 1, philos, ft_atoi(arg[1]), table), -1);
 		i++;
 	}
-	return (0);
-}
-
-int	prepare_table2(t_table *table, char **arg)
-{
-	int	i;
-
 	i = 0;
-	table->forks = (pthread_mutex_t *)
-		malloc(sizeof(pthread_mutex_t) * ft_atoi(arg[1]));
-	if (table->forks == NULL)
-		return (pthread_mutex_destroy(table->eatentex)
-			, pthread_mutex_destroy(table->dead_status)
-			, pthread_mutex_destroy(&table->mutex)
-			, free(table->dead_status), free(table->eatentex), -1);
-	while (i < ft_atoi(arg[1]))
+	while (i + 1 < ft_atoi(arg[1]))
 	{
-		if (pthread_mutex_init(&table->forks[i], NULL))
-			return (pthread_mutex_destroy(table->eatentex)
-				, pthread_mutex_destroy(table->dead_status)
-				, pthread_mutex_destroy(&table->mutex)
-				, free(table->dead_status), free(table->eatentex)
-				, free(table->forks), -1);
+		philos[i].next_fork = philos[i + 1].fork;
 		i++;
 	}
+	philos[i].next_fork = philos[0].fork;
 	return (0);
 }
 
 int	prepare_table(t_philos *philos, t_table *table, char **arg)
 {
 	table->philos = philos;
-	if (pthread_mutex_init(&table->mutex, NULL))
+	if (pthread_mutex_init(&table->mutex, 0))
 		return (-1);
 	table->dead_status = (pthread_mutex_t *) malloc(sizeof(pthread_mutex_t));
 	if (table->dead_status == NULL)
 		return (pthread_mutex_destroy(&table->mutex), -1);
-	if (pthread_mutex_init(table->dead_status, NULL))
+	if (pthread_mutex_init(table->dead_status, 0))
 		return (pthread_mutex_destroy(&table->mutex)
 			, free(table->dead_status), -1);
-	table->eatentex = (pthread_mutex_t *) malloc(sizeof(pthread_mutex_t));
+	table->eatnb = (pthread_mutex_t *) malloc(sizeof(pthread_mutex_t));
 	if (table->dead_status == NULL)
 		return (pthread_mutex_destroy(table->dead_status)
 			, pthread_mutex_destroy(&table->mutex)
 			, free(table->dead_status), -1);
-	if (pthread_mutex_init(table->eatentex, NULL))
+	if (pthread_mutex_init(table->eatnb, 0))
 		return (pthread_mutex_destroy(table->dead_status)
 			, pthread_mutex_destroy(&table->mutex)
-			, free(table->dead_status), free(table->eatentex), -1);
-	if (prepare_table2(table, arg) == -1)
-		return (-1);
+			, free(table->dead_status), free(table->eatnb), -1);
 	if (arg[5])
 		table->num_of_meals = ft_atoi(arg[5]);
 	else

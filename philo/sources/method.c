@@ -6,7 +6,7 @@
 /*   By: tchartre <tchartre@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/24 07:04:52 by tchartre          #+#    #+#             */
-/*   Updated: 2024/10/17 12:22:57 by tchartre         ###   ########.fr       */
+/*   Updated: 2024/10/29 13:18:03 by tchartre         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,11 +70,11 @@ int	check_eaten(t_philos *philo)
 	total = 0;
 	while (i < philo[0].num_philos)
 	{
-		pthread_mutex_lock(philo->table->eatentex);
+		pthread_mutex_lock(philo->table->eatnb);
 		if (philo[i].eaten >= philo->table->num_of_meals
 			&& philo->table->num_of_meals != -1)
 			total++;
-		pthread_mutex_unlock(philo->table->eatentex);
+		pthread_mutex_unlock(philo->table->eatnb);
 		i++;
 	}
 	if (total == (int)philo[0].num_philos)

@@ -6,13 +6,13 @@
 /*   By: tchartre <tchartre@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/17 12:25:31 by tchartre          #+#    #+#             */
-/*   Updated: 2024/10/17 12:25:51 by tchartre         ###   ########.fr       */
+/*   Updated: 2024/10/29 11:51:51 by tchartre         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/philosophers.h"
 
-int	action_sleeping(size_t milliseconds)
+int	action(size_t milliseconds)
 {
 	size_t	start;
 
